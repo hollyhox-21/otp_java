@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1040" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { font-size: 27px; font-weight: 700; fill: #0f172a; }
+      .sub   { font-size: 14px; fill: #475569; }
+      .tag   { font-size: 13px; font-weight: 700; fill: #334155; letter-spacing: .04em; }
+      .h     { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .s     { font-size: 11.5px; fill: #64748b; }
+      .note  { font-size: 12.5px; fill: #334155; }
+      .alabel{ font-size: 11.5px; fill: #475569; }
+      .box   { fill: #ffffff; stroke-width: 1.6; }
+      .arrow { stroke: #94a3b8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .pilltxt { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .legtxt  { font-size: 12.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1300" height="1040" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="40" y="50" class="title">OTP Protection Service — архитектура приложения</text>
+  <text x="40" y="78" class="sub">Java 22 · com.sun.net.httpserver · JDBC · PostgreSQL 17 · фоновый планировщик · React (admin/user UI)</text>
+
+  <!-- ============ CLIENTS ============ -->
+  <rect x="30" y="100" width="740" height="95" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="46" y="122" class="tag">КЛИЕНТЫ</text>
+  <rect x="60"  y="132" width="320" height="48" rx="8" class="box" stroke="#3b82f6"/>
+  <text x="220" y="156" text-anchor="middle" class="h">React UI (admin + user)</text>
+  <text x="220" y="173" text-anchor="middle" class="s">frontend · Vite · :5173</text>
+  <rect x="430" y="132" width="320" height="48" rx="8" class="box" stroke="#3b82f6"/>
+  <text x="590" y="156" text-anchor="middle" class="h">curl / HTTP-клиент</text>
+  <text x="590" y="173" text-anchor="middle" class="s">REST-запросы</text>
+
+  <path class="arrow" d="M400,195 L400,230"/>
+  <text x="410" y="218" class="alabel">HTTP · Authorization: Bearer &lt;JWT&gt;</text>
+
+  <!-- ============ API LAYER ============ -->
+  <rect x="30" y="230" width="740" height="150" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="46" y="252" class="tag">СЛОЙ API · com.sun.net.httpserver · :8080</text>
+  <rect x="50"  y="266" width="220" height="52" rx="8" class="box" stroke="#6366f1"/>
+  <text x="160" y="290" text-anchor="middle" class="h">AuthHandler</text>
+  <text x="160" y="307" text-anchor="middle" class="s">/api/auth · register, login</text>
+  <rect x="118" y="257" width="84" height="19" rx="9.5" fill="#94a3b8"/>
+  <text x="160" y="270" text-anchor="middle" class="pilltxt">ПУБЛИЧНО</text>
+  <!-- AdminHandler: dashed border marks the ADMIN-only (role-protected) endpoint -->
+  <rect x="290" y="266" width="220" height="52" rx="8" class="box" stroke="#7c3aed" stroke-dasharray="6 4"/>
+  <text x="400" y="290" text-anchor="middle" class="h">AdminHandler</text>
+  <text x="400" y="307" text-anchor="middle" class="s">/api/admin · только ADMIN</text>
+  <rect x="368" y="257" width="64" height="19" rx="9.5" fill="#7c3aed"/>
+  <text x="400" y="270" text-anchor="middle" class="pilltxt">ADMIN</text>
+  <rect x="530" y="266" width="220" height="52" rx="8" class="box" stroke="#6366f1"/>
+  <text x="640" y="290" text-anchor="middle" class="h">OtpHandler</text>
+  <text x="640" y="307" text-anchor="middle" class="s">/api/otp · аутентификация</text>
+  <rect x="610" y="257" width="60" height="19" rx="9.5" fill="#6366f1"/>
+  <text x="640" y="270" text-anchor="middle" class="pilltxt">AUTH</text>
+  <rect x="50"  y="332" width="700" height="34" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-dasharray="4 3"/>
+  <text x="400" y="353" text-anchor="middle" class="note">BaseHandler · SecurityContext — проверка подписи JWT и роли (ADMIN / USER)</text>
+
+  <path class="arrow" d="M400,380 L400,410"/>
+
+  <!-- ============ SERVICE LAYER ============ -->
+  <rect x="30" y="410" width="740" height="320" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="46" y="432" class="tag">СЛОЙ СЕРВИСОВ · бизнес-логика</text>
+  <rect x="50"  y="448" width="220" height="62" rx="8" class="box" stroke="#8b5cf6"/>
+  <text x="160" y="474" text-anchor="middle" class="h">AuthService</text>
+  <text x="160" y="492" text-anchor="middle" class="s">+ JwtService · PasswordEncoder</text>
+  <rect x="290" y="448" width="220" height="62" rx="8" class="box" stroke="#8b5cf6"/>
+  <text x="400" y="474" text-anchor="middle" class="h">AdminService</text>
+  <text x="400" y="492" text-anchor="middle" class="s">конфигурация · пользователи</text>
+  <rect x="530" y="448" width="220" height="62" rx="8" class="box" stroke="#8b5cf6"/>
+  <text x="640" y="474" text-anchor="middle" class="h">OtpService</text>
+  <text x="640" y="492" text-anchor="middle" class="s">генерация · валидация</text>
+  <rect x="50"  y="540" width="220" height="60" rx="8" class="box" stroke="#8b5cf6"/>
+  <text x="160" y="565" text-anchor="middle" class="h">OtpExpiryScheduler</text>
+  <text x="160" y="583" text-anchor="middle" class="s">фон: ACTIVE → EXPIRED, 30с</text>
+  <rect x="530" y="540" width="220" height="60" rx="8" class="box" stroke="#8b5cf6"/>
+  <text x="640" y="565" text-anchor="middle" class="h">NotificationDispatcher</text>
+  <text x="640" y="583" text-anchor="middle" class="s">маршрутизация + fallback</text>
+
+  <path class="arrow" d="M640,510 L640,540"/>
+
+  <!-- ============ CHANNELS ============ -->
+  <rect x="790" y="410" width="290" height="320" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="806" y="432" class="tag">КАНАЛЫ РАССЫЛКИ</text>
+  <rect x="806" y="448" width="258" height="56" rx="8" class="box" stroke="#14b8a6"/>
+  <text x="935" y="472" text-anchor="middle" class="h">EmailNotificationChannel</text>
+  <text x="935" y="490" text-anchor="middle" class="s">Jakarta Mail · SMTP</text>
+  <rect x="806" y="514" width="258" height="56" rx="8" class="box" stroke="#14b8a6"/>
+  <text x="935" y="538" text-anchor="middle" class="h">SmsNotificationChannel</text>
+  <text x="935" y="556" text-anchor="middle" class="s">jsmpp · SMPP</text>
+  <rect x="806" y="580" width="258" height="56" rx="8" class="box" stroke="#14b8a6"/>
+  <text x="935" y="604" text-anchor="middle" class="h">TelegramNotificationChannel</text>
+  <text x="935" y="622" text-anchor="middle" class="s">Bot API · HTTP</text>
+  <rect x="806" y="646" width="258" height="56" rx="8" class="box" stroke="#14b8a6"/>
+  <text x="935" y="670" text-anchor="middle" class="h">FileNotificationChannel</text>
+  <text x="935" y="688" text-anchor="middle" class="s">otp-codes.txt (fallback)</text>
+
+  <!-- dispatcher -> channels -->
+  <path class="arrow" d="M750,560 L806,476"/>
+  <path class="arrow" d="M750,565 L806,542"/>
+  <path class="arrow" d="M750,575 L806,608"/>
+  <path class="arrow" d="M750,585 L806,674"/>
+
+  <!-- ============ EXTERNAL ============ -->
+  <rect x="1100" y="410" width="170" height="320" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="1116" y="432" class="tag">ВНЕШНИЕ</text>
+  <rect x="1110" y="448" width="152" height="56" rx="8" class="box" stroke="#64748b"/>
+  <text x="1186" y="472" text-anchor="middle" class="h">GreenMail</text>
+  <text x="1186" y="490" text-anchor="middle" class="s">SMTP :3025</text>
+  <rect x="1110" y="514" width="152" height="56" rx="8" class="box" stroke="#64748b"/>
+  <text x="1186" y="538" text-anchor="middle" class="h">SMPPSim</text>
+  <text x="1186" y="556" text-anchor="middle" class="s">SMPP :2775</text>
+  <rect x="1110" y="580" width="152" height="56" rx="8" class="box" stroke="#64748b"/>
+  <text x="1186" y="604" text-anchor="middle" class="h">Telegram</text>
+  <text x="1186" y="622" text-anchor="middle" class="s">api.telegram.org</text>
+  <rect x="1110" y="646" width="152" height="56" rx="8" class="box" stroke="#64748b"/>
+  <text x="1186" y="670" text-anchor="middle" class="h">Файл</text>
+  <text x="1186" y="688" text-anchor="middle" class="s">корень проекта</text>
+
+  <!-- channels -> external -->
+  <path class="arrow" d="M1064,476 L1110,476"/>
+  <path class="arrow" d="M1064,542 L1110,542"/>
+  <path class="arrow" d="M1064,608 L1110,608"/>
+  <path class="arrow" d="M1064,674 L1110,674"/>
+
+  <path class="arrow" d="M400,730 L400,755"/>
+  <text x="410" y="748" class="alabel">вызовы DAO</text>
+
+  <!-- ============ DAO LAYER ============ -->
+  <rect x="30" y="755" width="740" height="95" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="46" y="777" class="tag">СЛОЙ DAO · JDBC</text>
+  <rect x="50"  y="790" width="220" height="46" rx="8" class="box" stroke="#f59e0b"/>
+  <text x="160" y="818" text-anchor="middle" class="h">UserDao</text>
+  <rect x="290" y="790" width="220" height="46" rx="8" class="box" stroke="#f59e0b"/>
+  <text x="400" y="818" text-anchor="middle" class="h">OtpConfigDao</text>
+  <rect x="530" y="790" width="220" height="46" rx="8" class="box" stroke="#f59e0b"/>
+  <text x="640" y="818" text-anchor="middle" class="h">OtpCodeDao</text>
+
+  <path class="arrow" d="M400,850 L400,878"/>
+  <text x="410" y="871" class="alabel">JDBC · HikariCP (пул)</text>
+
+  <!-- ============ DATABASE ============ -->
+  <rect x="30" y="878" width="740" height="140" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="46" y="900" class="tag">БАЗА ДАННЫХ · PostgreSQL 17</text>
+  <rect x="50"  y="912" width="220" height="92" rx="8" class="box" stroke="#10b981"/>
+  <text x="160" y="936" text-anchor="middle" class="h">users</text>
+  <text x="160" y="958" text-anchor="middle" class="s">login</text>
+  <text x="160" y="975" text-anchor="middle" class="s">password_hash</text>
+  <text x="160" y="992" text-anchor="middle" class="s">role (ADMIN / USER)</text>
+  <rect x="290" y="912" width="220" height="92" rx="8" class="box" stroke="#10b981"/>
+  <text x="400" y="936" text-anchor="middle" class="h">otp_config</text>
+  <text x="400" y="958" text-anchor="middle" class="s">singleton (id = 1)</text>
+  <text x="400" y="975" text-anchor="middle" class="s">code_length</text>
+  <text x="400" y="992" text-anchor="middle" class="s">ttl_seconds</text>
+  <rect x="530" y="912" width="220" height="92" rx="8" class="box" stroke="#10b981"/>
+  <text x="640" y="936" text-anchor="middle" class="h">otp_codes</text>
+  <text x="640" y="958" text-anchor="middle" class="s">code · status · operation_id</text>
+  <text x="640" y="975" text-anchor="middle" class="s">created_at · expires_at</text>
+  <text x="640" y="992" text-anchor="middle" class="s">ACTIVE / EXPIRED / USED</text>
+
+  <!-- ============ ACCESS-CONTROL LEGEND ============ -->
+  <rect x="790" y="755" width="480" height="263" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="812" y="788" class="h" font-size="16">Защита доступа (JWT)</text>
+
+  <rect x="812" y="806" width="92" height="24" rx="12" fill="#94a3b8"/>
+  <text x="858" y="822" text-anchor="middle" class="pilltxt">ПУБЛИЧНО</text>
+  <text x="918" y="822" class="legtxt">/api/auth — без токена</text>
+
+  <rect x="812" y="844" width="92" height="24" rx="12" fill="#6366f1"/>
+  <text x="858" y="860" text-anchor="middle" class="pilltxt">AUTH</text>
+  <text x="918" y="860" class="legtxt">/api/otp — нужен JWT (любая роль)</text>
+
+  <rect x="812" y="882" width="92" height="24" rx="12" fill="#7c3aed"/>
+  <text x="858" y="898" text-anchor="middle" class="pilltxt">ADMIN</text>
+  <text x="918" y="898" class="legtxt">/api/admin — только роль ADMIN</text>
+
+  <line x1="812" y1="928" x2="1248" y2="928" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <line x1="812" y1="950" x2="852" y2="950" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="862" y="954" class="legtxt">пунктир — эндпоинт, защищённый ролью ADMIN</text>
+  <text x="812" y="982" class="legtxt">Все запросы (кроме /api/auth) несут Bearer-токен;</text>
+  <text x="812" y="1002" class="legtxt">SecurityContext проверяет подпись JWT и роль.</text>
+</svg>

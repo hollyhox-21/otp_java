@@ -1,0 +1,44 @@
+services:
+  # PostgreSQL 17 — application database
+  postgres:
+    image: postgres:17
+    container_name: otp-postgres
+    environment:
+      POSTGRES_DB: otp
+      POSTGRES_USER: otp
+      POSTGRES_PASSWORD: otp
+    ports:
+      - "5432:5432"
+    volumes:
+      - otp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U otp"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # GreenMail — Email (SMTP/IMAP) emulator.
+  # SMTP on 3025, IMAP on 3143, web UI / API on 8081.
+  greenmail:
+    image: greenmail/standalone:2.1.0
+    container_name: otp-greenmail
+    environment:
+      GREENMAIL_OPTS: "-Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled -Dgreenmail.verbose"
+    ports:
+      - "3025:3025"   # SMTP (used by the Java app, see email.properties)
+      - "3143:3143"   # IMAP
+      - "25:3025"     # SMTP on the standard port — lets mail clients (Apple Mail) auto-connect
+      - "143:3143"    # IMAP on the standard port — lets mail clients (Apple Mail) auto-connect
+      - "8081:8080"   # GreenMail REST API (read received mail)
+
+  # SMPPsim — SMS (SMPP) emulator (Selenium SMPPSim 2.6.3 packaged by jookies).
+  # SMPP bind on 2775, web console on 89 (where you can see delivered messages).
+  smppsim:
+    image: jookies/smppsim:latest
+    container_name: otp-smppsim
+    ports:
+      - "2775:2775"   # SMPP
+      - "8088:89"     # SMPPsim web console -> http://localhost:8088
+
+volumes:
+  otp-pgdata:
